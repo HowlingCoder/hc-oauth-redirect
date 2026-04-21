@@ -1,10 +1,18 @@
 <!DOCTYPE html>
 <html>
-<head><title>Redirecting...</title></head>
+<head><title>HC Smart Streamer</title></head>
 <body>
+<p>Connecting to Home Assistant...</p>
 <script>
   const params = new URLSearchParams(window.location.search);
-  window.location.href = 'slobs-oauth://hc-smart-streamer?' + params.toString();
+  const haUrl = params.get('ha_url');
+  if (haUrl) {
+    // First visit: forward to HA auth page
+    window.location.replace(decodeURIComponent(haUrl));
+  } else {
+    // HA returned with code — hand back to Streamlabs
+    window.location.replace('slobs-oauth://hc-smart-streamer?' + params.toString());
+  }
 </script>
 </body>
 </html>
